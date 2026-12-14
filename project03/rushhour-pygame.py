@@ -39,7 +39,7 @@ class RushHour(SearchProblem):
 
         lo, hi = min(first, new[0]), max(last, new[-1])
         swept   = sum(1 << c for c in range(lo, hi + 1, step) if c not in old)
-        vacated = sum(1 << c for c in old if c not in new)
+        vacated = sum(1 << c for c in range(lo, hi + 1, step) if c not in new)
 
         new_locks = frozenset({(k, m) for k, m in locks if not (m & swept)}
                               | {(car, vacated)})
